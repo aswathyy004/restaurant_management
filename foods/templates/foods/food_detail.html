@@ -1,0 +1,31 @@
+{% extends 'foods/base.html' %}
+
+{% block content %}
+
+<h2>Food Details</h2>
+
+<p><strong>Name:</strong> {{ food.name }}</p>
+
+<p><strong>Category:</strong> {{ food.category }}</p>
+
+<p><strong>Description:</strong> {{ food.description }}</p>
+
+<p><strong>Price:</strong> {{ food.price }}</p>
+
+<p><strong>Food type:</strong> {{ food.food_type }}</p>
+
+<p>
+    <strong>Availability:</strong>
+    {% if food.availability %}
+        Available
+    {% else %}
+        Not Available
+    {% endif %}
+</p>
+
+<a href="{% url 'food_update' food.pk %}">Edit</a>
+
+<a href="{% url 'food_list' %}">Back to Home</a>
+
+
+{% endblock %}

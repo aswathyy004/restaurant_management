@@ -1,0 +1,17 @@
+{% extends 'foods/base.html' %}
+
+{% block content %}
+
+<h2>Delete Food</h2>
+
+<p>Are you sure you want to delete "{{ food.name }}"?</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Confirm Delete</button>
+</form>
+
+<a href="{% url 'food_list' %}">Cancel</a>
+
+{% endblock %}
